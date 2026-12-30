@@ -7,6 +7,14 @@ output "bedrockagentcore_api_key_credential_providers_api_key_secret_arn" {
   description = "Map of api_key_secret_arn values across all bedrockagentcore_api_key_credential_providers, keyed the same as var.bedrockagentcore_api_key_credential_providers except keys with no api_key_secret_arn are omitted"
   value       = { for k, v in aws_bedrockagentcore_api_key_credential_provider.bedrockagentcore_api_key_credential_providers : k => v.api_key_secret_arn if v.api_key_secret_arn != null && length(v.api_key_secret_arn) > 0 }
 }
+output "bedrockagentcore_api_key_credential_providers_api_key_secret_config" {
+  description = "Map of api_key_secret_config values across all bedrockagentcore_api_key_credential_providers, keyed the same as var.bedrockagentcore_api_key_credential_providers except keys with no api_key_secret_config are omitted"
+  value       = { for k, v in aws_bedrockagentcore_api_key_credential_provider.bedrockagentcore_api_key_credential_providers : k => v.api_key_secret_config if v.api_key_secret_config != null && length(v.api_key_secret_config) > 0 }
+}
+output "bedrockagentcore_api_key_credential_providers_api_key_secret_source" {
+  description = "Map of api_key_secret_source values across all bedrockagentcore_api_key_credential_providers, keyed the same as var.bedrockagentcore_api_key_credential_providers except keys with no api_key_secret_source are omitted"
+  value       = { for k, v in aws_bedrockagentcore_api_key_credential_provider.bedrockagentcore_api_key_credential_providers : k => v.api_key_secret_source if v.api_key_secret_source != null && length(v.api_key_secret_source) > 0 }
+}
 output "bedrockagentcore_api_key_credential_providers_api_key_wo_version" {
   description = "Map of api_key_wo_version values across all bedrockagentcore_api_key_credential_providers, keyed the same as var.bedrockagentcore_api_key_credential_providers except keys with no api_key_wo_version are omitted"
   value       = { for k, v in aws_bedrockagentcore_api_key_credential_provider.bedrockagentcore_api_key_credential_providers : k => v.api_key_wo_version if v.api_key_wo_version != null }
